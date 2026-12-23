@@ -1,0 +1,1454 @@
+== Language ==
+Built into Pyxis itself: conversions, sequences and output.
+
+  print(*values: any, sep: str = " ", end: str = "\n") -> None
+      Writes the values to the console (the top screen unless console() chose another), separated by sep and followed by end. Lists, tuples and dicts print as Python shows them.
+  len(x: any) -> int
+      The number of items in a str, list, tuple or dict.
+  range(start: int, stop: int = 0, step: int = 1) -> list[int]
+      The integers from start up to (not including) stop. With one argument, from 0 to it. In a for loop no list is made.
+  str(x: any) -> str
+      A value as text: str(42) is "42", str(1.5) is "1.5", str(True) is "True".
+  int(x: any) -> int
+      A float rounded toward zero, a bool as 0 or 1, or a str's number ("42", "-7", "0x1F"). A str that is not a number stops the program with a ValueError.
+  float(x: any) -> float
+      An int or a str ("3.25") as a float.
+  bool(x: any) -> bool
+      False for 0, 0.0, "", an empty list or dict, and None; True otherwise.
+  abs(x: any) -> any
+      The value without its sign (int or float).
+  min(a: any, b: any = None) -> any
+      The smallest of the values (any number of them), or the smallest item of a list.
+  max(a: any, b: any = None) -> any
+      The largest of the values (any number of them), or the largest item of a list.
+  sum(items: list[T]) -> T
+      The total of a list of ints or floats.
+  sorted(items: list[T], key: any = None, reverse: bool = False) -> list[T]
+      A sorted copy of a list (ints, floats or strs), smallest first. key: a def or lambda giving each item's sort value, as in sorted(players, key=lambda p: p.score). The sort is stable.
+  pow(x: any, y: any) -> any
+      x ** y: an int for ints, else a float.
+  reversed(items: list[T]) -> list[T]
+      A copy of a list in the opposite order.
+  any(items: list[bool]) -> bool
+      Whether any item is True: any([e.hp == 0 for e in enemies]).
+  all(items: list[bool]) -> bool
+      Whether every item is True (also for an empty list).
+  divmod(a: int, b: int) -> tuple[int, int]
+      (a // b, a % b).
+  enumerate(items: list[T]) -> list[tuple[int, T]]
+      Index and item pairs, for "for i, item in enumerate(items):". In a for loop no list is made.
+  zip(a: list[T], b: list[U]) -> list[tuple[T, U]]
+      Pairs of items from two lists, as long as the shorter.
+  list(items: any = None) -> list[T]
+      A new list: empty, a copy of a list, the characters of a str, or a range's numbers.
+  dict() -> dict[K, V]
+      A new, empty dict (give its type: d: dict[str, int] = dict()).
+  chr(code: int) -> str
+      The character with that code (UTF-8, up to U+FFFF).
+  ord(ch: str) -> int
+      The code of a str's first character.
+  rgb(r: int, g: int, b: int) -> int
+      A colour from red, green and blue, each 0 to 255.
+  rgba(r: int, g: int, b: int, a: int) -> int
+      A colour with alpha (0 clear to 255 solid), for images.
+  isinstance(x: any, t: any) -> bool
+      Always known when compiling: whether x's type is t.
+  console(screen: int = TOP) -> None
+      Puts print()'s console on a screen and clears it.
+  assert_true(cond: bool, message: str = None) -> None
+      Stops the program with an AssertionError when cond is false (the assert statement does the same).
+
+== Strings ==
+Methods of str. Strings are UTF-8 text and never change; methods return new ones.
+
+  str.upper() -> str
+      The text in capitals.
+  str.lower() -> str
+      The text in small letters.
+  str.strip(chars: str? = None) -> str
+      Without white space (or any of chars) at either end.
+  str.lstrip(chars: str? = None) -> str
+      Without white space (or any of chars) at the start.
+  str.rstrip(chars: str? = None) -> str
+      Without white space (or any of chars) at the end.
+  str.find(sub: str) -> int
+      Where sub first appears, or -1.
+  str.index(sub: str) -> int
+      Where sub first appears; a ValueError if it does not.
+  str.count(sub: str) -> int
+      How many times sub appears, not overlapping.
+  str.replace(old: str, new: str) -> str
+      Every old replaced by new.
+  str.split(sep: str? = None, maxsplit: int = -1) -> list[str]
+      The parts between each sep; with no sep, the words between runs of white space. maxsplit: at most that many splits.
+  str.join(items: list[str]) -> str
+      The items with this text between them: ", ".join(names).
+  str.startswith(prefix: str) -> bool
+      Whether the text starts with prefix.
+  str.endswith(suffix: str) -> bool
+      Whether the text ends with suffix.
+  str.zfill(width: int) -> str
+      Zeros on the left up to width characters, after any sign: "7".zfill(3) is "007".
+  str.ljust(width: int, fill: str = " ") -> str
+      Padded on the right up to width characters.
+  str.rjust(width: int, fill: str = " ") -> str
+      Padded on the left up to width characters.
+  str.center(width: int, fill: str = " ") -> str
+      Centred in width characters.
+  str.title() -> str
+      Each word with a capital first letter.
+  str.capitalize() -> str
+      The first letter a capital, the rest small.
+  str.swapcase() -> str
+      Capitals small and small letters capitals.
+  str.format(*values: any) -> str
+      Python's "{} and {:.2f}".format(a, b): the text must be written in the code (an f-string does the same).
+  str.isdigit() -> bool
+      Whether it is all digits (and not empty).
+  str.isalpha() -> bool
+      Whether it is all letters (and not empty).
+  str.isspace() -> bool
+      Whether it is all white space (and not empty).
+  str.isalnum() -> bool
+      Whether it is all letters and digits (and not empty).
+  str.isupper() -> bool
+      Whether it is all capitals (and not empty).
+  str.islower() -> bool
+      Whether it is all small letters (and not empty).
+  str.chars() -> list[str]
+      Its characters (bytes), each as a str.
+
+== Lists ==
+Methods of list. A list holds items of one type: list[int], list[str], list[Player]...
+
+  list.append(item: T) -> None
+      Adds an item at the end.
+  list.pop(index: int = -1) -> T
+      Removes and returns the item at index (the last one if none is given).
+  list.insert(index: int, item: T) -> None
+      Puts item before index.
+  list.remove(item: T) -> None
+      Removes the first item equal to item; a ValueError if there is none.
+  list.index(item: T) -> int
+      Where item first is; a ValueError if it is not there.
+  list.count(item: T) -> int
+      How many items equal item.
+  list.sort(key: any = None, reverse: bool = False) -> None
+      Sorts the list in place (ints, floats or strs), smallest first; key as for sorted().
+  list.reverse() -> None
+      Reverses the list in place.
+  list.clear() -> None
+      Removes every item.
+  list.copy() -> list[T]
+      A new list with the same items.
+  list.extend(other: list[T]) -> None
+      Adds other's items at the end.
+
+== Dicts ==
+Methods of dict. Keys are ints or strs; values are any one type: dict[str, int], dict[int, Player]...
+
+  dict.get(key: K, default: V = None) -> V
+      The value for key, or default if it is not there.
+  dict.keys() -> list[K]
+      The keys, in the order they were added.
+  dict.values() -> list[V]
+      The values, in the order their keys were added.
+  dict.items() -> list[tuple[K, V]]
+      Key and value pairs, for "for k, v in d.items():".
+  dict.pop(key: K) -> V
+      Removes key and returns its value; a KeyError if it is not there.
+  dict.clear() -> None
+      Removes every key.
+  dict.copy() -> dict[K, V]
+      A new dict with the same keys and values.
+
+== Math ==
+Numbers. ints are 32-bit; floats are 32-bit.
+
+  pi: float = 3.14159265
+      The ratio of a circle's circumference to its diameter.
+  e: float = 2.71828183
+      Euler's number.
+  sqrt(x: float) -> float
+      The square root; a ValueError for a negative number.
+  sin(x: float) -> float
+      The sine of an angle in radians.
+  cos(x: float) -> float
+      The cosine of an angle in radians.
+  tan(x: float) -> float
+      The tangent of an angle in radians.
+  asin(x: float) -> float
+      The angle whose sine is x, in radians.
+  acos(x: float) -> float
+      The angle whose cosine is x, in radians.
+  atan(x: float) -> float
+      The angle whose tangent is x, in radians.
+  atan2(y: float, x: float) -> float
+      The angle of the point (x, y) from the x axis, in radians.
+  hypot(x: float, y: float) -> float
+      The distance from (0, 0) to (x, y).
+  exp(x: float) -> float
+      e to the power x.
+  log(x: float) -> float
+      The natural logarithm.
+  floor(x: float) -> int
+      The largest int not above x.
+  ceil(x: float) -> int
+      The smallest int not below x.
+  round(x: float, digits: int = None) -> any
+      x to the nearest int (halves to even, as Python does), or a float with that many digits after the point.
+  radians(deg: float) -> float
+      Degrees to radians.
+  degrees(rad: float) -> float
+      Radians to degrees.
+  tau: float = 6.283185307179586
+      A full turn in radians.
+  inf: float = inf
+      Positive infinity.
+  nan: float = nan
+      A quiet NaN.
+  _math_floor(x: float) -> int
+      Floor with a checked int32 result.
+  _math_ceil(x: float) -> int
+      Ceiling with a checked int32 result.
+  _math_pow(x: float, y: float) -> float
+      math.pow returns a float.
+  _math_log(x: float, base: float = 2.718281828459045) -> float
+      Logarithm with an optional base.
+  _math_hypot(*coordinates: float) -> float
+      Euclidean norm.
+  _math_hypot_list(values: list[float]) -> float
+      Internal Euclidean norm.
+  gcd(*integers: int) -> int
+      Greatest common divisor.
+  lcm(*integers: int) -> int
+      Least common multiple.
+  _math_gcd_list(values: list[int]) -> int
+      Internal greatest common divisor.
+  _math_lcm_list(values: list[int]) -> int
+      Internal least common multiple.
+  factorial(n: int) -> int
+      Factorial, with a 32-bit result.
+  comb(n: int, k: int) -> int
+      Binomial coefficient, with a 32-bit result.
+  perm(n: int, k: int? = None) -> int
+      Ordered selections. Omit k for n factorial.
+  _math_perm(n: int, k: int) -> int
+      Internal permutation routine.
+  isqrt(n: int) -> int
+      Integer square root.
+  fabs(x: float) -> float
+      Absolute value.
+  fma(x: float, y: float, z: float) -> float
+      Fused multiply-add.
+  fmod(x: float, y: float) -> float
+      Floating-point remainder with the sign of x.
+  remainder(x: float, y: float) -> float
+      IEEE remainder.
+  modf(x: float) -> tuple[float, float]
+      Fractional and integral parts.
+  trunc(x: float) -> int
+      Truncate toward zero.
+  copysign(x: float, y: float) -> float
+      Magnitude of x with the sign of y.
+  frexp(x: float) -> tuple[float, int]
+      Mantissa and exponent.
+  ldexp(x: float, i: int) -> float
+      Scale by a power of two.
+  isclose(a: float, b: float, rel_tol: float = 0.000000001, abs_tol: float = 0.0) -> bool
+      Compare within the given tolerances.
+  isfinite(x: float) -> bool
+      Tests for a finite number.
+  isinf(x: float) -> bool
+      Tests for infinity.
+  isnan(x: float) -> bool
+      Tests for NaN.
+  nextafter(x: float, y: float, steps: int = 1) -> float
+      Move toward y by the given number of float32 values.
+  ulp(x: float) -> float
+      Spacing of float32 values at x.
+  cbrt(x: float) -> float
+      Cube root.
+  exp2(x: float) -> float
+      Two raised to x.
+  expm1(x: float) -> float
+      exp(x) minus one.
+  log1p(x: float) -> float
+      Natural log of one plus x.
+  log2(x: float) -> float
+      Base-two logarithm.
+  log10(x: float) -> float
+      Base-ten logarithm.
+  dist(p: list[T], q: list[U]) -> float
+      Euclidean distance between equal length numeric lists.
+  fsum(iterable: list[T]) -> float
+      Compensated sum of a numeric list.
+  prod(iterable: list[T], start: T = 1) -> T
+      Product of a numeric list and a start value.
+  sumprod(p: list[T], q: list[U]) -> any
+      Sum of products from two equal length numeric lists.
+  acosh(x: float) -> float
+      Inverse hyperbolic cosine.
+  asinh(x: float) -> float
+      Inverse hyperbolic sine.
+  atanh(x: float) -> float
+      Inverse hyperbolic tangent.
+  cosh(x: float) -> float
+      Hyperbolic cosine.
+  sinh(x: float) -> float
+      Hyperbolic sine.
+  tanh(x: float) -> float
+      Hyperbolic tangent.
+  erf(x: float) -> float
+      Error function.
+  erfc(x: float) -> float
+      Complementary error function.
+  gamma(x: float) -> float
+      Gamma function.
+  lgamma(x: float) -> float
+      Natural log of the absolute value of Gamma.
+
+== Random ==
+Pseudorandom numbers from Pyxis's generator.
+
+  random() -> float
+      A random float from 0 up to 1.
+  randint(a: int, b: int) -> int
+      A random int from a to b, both included.
+  seed(n: int) -> None
+      Starts the random numbers from n, so they come in the same order each time.
+  randrange(start: int, stop: int = 0, step: int = 1) -> int
+      Selects a random member of an integer range.
+  getrandbits(k: int) -> int
+      Up to 31 pseudorandom bits.
+  uniform(a: float, b: float) -> float
+      A random float between a and b.
+  choice(seq: list[T]) -> T
+      Returns a random list item.
+  shuffle(x: list[T]) -> None
+      Shuffles a list in place.
+  sample(population: list[T], k: int) -> list[T]
+      Samples a list without replacement.
+  gauss(mu: float = 0.0, sigma: float = 1.0) -> float
+      A normally distributed sample.
+  normalvariate(mu: float = 0.0, sigma: float = 1.0) -> float
+      A normally distributed sample.
+  expovariate(lambd: float = 1.0) -> float
+      An exponentially distributed sample.
+  _randrange(start: int, stop: int, step: int = 1) -> int
+      Internal integer range sampler.
+
+== App ==
+The app itself and its main loop.
+
+  running() -> bool
+      Shows the frame just drawn, waits for the next one (60 a second), reads the buttons and returns True; False once the app should end (HOME, or quit()). Write the game as "while running():".
+  quit() -> None
+      Makes running() return False, so the app ends after this frame.
+  fps() -> int
+      Frames shown in the last second.
+  from_home() -> bool
+      Whether the Home Menu started the app.
+  app_path() -> str
+      Where the app's .bin is on the SD card.
+  app_dir() -> str
+      The app's own folder, for its saves and files.
+  memory_used() -> int
+      Bytes in use by strs, lists, dicts and objects after the last collection.
+  collect() -> None
+      Frees unused objects now (it happens on its own as well).
+
+== Screens and colours ==
+Constants for drawing.
+
+  TOP: int = 0
+      The top screen, 400 x 240.
+  BOTTOM: int = 1
+      The bottom screen (the touchscreen), 320 x 240.
+  SCREEN_HEIGHT: int = 240
+      Both screens' height in pixels.
+  TOP_WIDTH: int = 400
+      The top screen's width in pixels.
+  BOTTOM_WIDTH: int = 320
+      The bottom screen's width in pixels.
+  BLACK: int = 0x000000
+      Black.
+  WHITE: int = 0xFFFFFF
+      White.
+  GRAY: int = 0xA0A0A0
+      Gray.
+  DARK_GRAY: int = 0x505050
+      Dark gray.
+  RED: int = 0xFF0000
+      Red.
+  GREEN: int = 0x00FF00
+      Green.
+  BLUE: int = 0x0000FF
+      Blue.
+  CYAN: int = 0x00FFFF
+      Cyan.
+  MAGENTA: int = 0xFF00FF
+      Magenta.
+  YELLOW: int = 0xFFFF00
+      Yellow.
+  ORANGE: int = 0xFFA000
+      Orange.
+  AURORA: int = 0x64E8C8
+      AuroraOS's default accent colour.
+  FONT_MONO: int = 0
+      The 8 x 8 pixel font.
+  FONT_SMALL: int = 1
+      The OS's small font, about 11 pixels high.
+  FONT_REGULAR: int = 2
+      The OS's font, about 14 pixels high.
+  FONT_BOLD: int = 3
+      The OS's bold font, about 14 pixels high.
+  FONT_TITLE: int = 4
+      The OS's title font, about 20 pixels high, bold.
+
+== Drawing ==
+Drawing on a screen. Colours are 0xRRGGBB (or rgb(r, g, b)); screen is TOP or BOTTOM.
+
+  width(screen: int = TOP) -> int
+      The screen's width: 400 or 320.
+  clear(color: int = BLACK, screen: int = TOP) -> None
+      Fills the whole screen with a colour.
+  pixel(x: int, y: int, color: int, screen: int = TOP) -> None
+      Sets one pixel.
+  get_pixel(x: int, y: int, screen: int = TOP) -> int
+      The colour of a pixel already drawn.
+  rect(x: int, y: int, w: int, h: int, color: int, screen: int = TOP) -> None
+      A filled rectangle.
+  rect_blend(x: int, y: int, w: int, h: int, color: int, alpha: int, screen: int = TOP) -> None
+      A see-through filled rectangle: alpha 0 (clear) to 255 (solid).
+  rect_outline(x: int, y: int, w: int, h: int, color: int, thickness: int = 1, screen: int = TOP) -> None
+      A rectangle's outline.
+  round_rect(x: int, y: int, w: int, h: int, radius: int, color: int, screen: int = TOP) -> None
+      A filled rectangle with rounded corners.
+  gradient(x: int, y: int, w: int, h: int, top: int, bottom: int, screen: int = TOP) -> None
+      A rectangle shading from one colour at the top to another at the bottom.
+  line(x0: int, y0: int, x1: int, y1: int, color: int, screen: int = TOP) -> None
+      A one-pixel line.
+  circle(x: int, y: int, r: int, color: int, screen: int = TOP) -> None
+      A filled circle around (x, y).
+  circle_outline(x: int, y: int, r: int, color: int, screen: int = TOP) -> None
+      A circle's outline.
+  triangle(x0: int, y0: int, x1: int, y1: int, x2: int, y2: int, color: int, screen: int = TOP) -> None
+      A filled triangle.
+  text(x: int, y: int, text: str, color: int = WHITE, screen: int = TOP, font: int = FONT_REGULAR) -> int
+      Draws text with its top left at (x, y); returns its width. \n starts a new line.
+  text_big(x: int, y: int, text: str, scale: int = 2, color: int = WHITE, screen: int = TOP) -> int
+      Draws text in the 8 x 8 font, each pixel scale x scale; returns its width.
+  text_width(text: str, font: int = FONT_REGULAR) -> int
+      How wide text would be drawn, in pixels.
+  line_height(font: int = FONT_REGULAR) -> int
+      How far apart a font's lines are, in pixels.
+  fonts_loaded() -> bool
+      Whether the OS's fonts were found (if not, text uses the 8 x 8 font).
+  present() -> None
+      Shows what was drawn now, without waiting for the next frame (running() does this for you).
+
+== Images ==
+Pictures: PNG, JPEG and BMP files, or made in code.
+
+  Image
+      A picture in memory. It is freed when nothing uses it any more, or with free().
+  Image.width: int
+      Its width in pixels.
+  Image.height: int
+      Its height in pixels.
+  load_image(path: str) -> Image?
+      Loads a PNG, JPEG or BMP from embedded data or SD. Returns None on failure (image_error() says why).
+  new_image(w: int, h: int) -> Image
+      A new, clear picture to draw into with set().
+  image_error() -> str
+      Why the last load_image() failed.
+  draw(image: Image, x: int, y: int, screen: int = TOP) -> None
+      Draws a picture with its top left at (x, y), with its transparency.
+  draw_part(image: Image, sx: int, sy: int, sw: int, sh: int, x: int, y: int, screen: int = TOP) -> None
+      Draws the part of a picture from (sx, sy), sw x sh pixels: one frame of a sprite sheet.
+  draw_scaled(image: Image, x: int, y: int, w: int, h: int, screen: int = TOP) -> None
+      Draws a picture stretched to w x h.
+  Image.get(x: int, y: int) -> int
+      A pixel's colour, 0xAARRGGBB.
+  Image.set(x: int, y: int, color: int) -> None
+      Sets a pixel (0xAARRGGBB: use rgba(), or a colour | 0xFF000000 for a solid one).
+  Image.fill(color: int) -> None
+      Sets every pixel.
+  Image.free() -> None
+      Frees the picture's memory now; drawing it afterwards is an error.
+
+== Buttons and touch ==
+Reading the buttons, the Circle Pad and the touchscreen. running() reads them once a frame.
+
+  KEY_A: int = 0x1
+      The A button.
+  KEY_B: int = 0x2
+      The B button.
+  KEY_SELECT: int = 0x4
+      SELECT.
+  KEY_START: int = 0x8
+      START.
+  KEY_RIGHT: int = 0x10
+      The +Control Pad's right.
+  KEY_LEFT: int = 0x20
+      The +Control Pad's left.
+  KEY_UP: int = 0x40
+      The +Control Pad's up.
+  KEY_DOWN: int = 0x80
+      The +Control Pad's down.
+  KEY_R: int = 0x100
+      The R button.
+  KEY_L: int = 0x200
+      The L button.
+  KEY_X: int = 0x400
+      The X button.
+  KEY_Y: int = 0x800
+      The Y button.
+  KEY_TOUCH: int = 0x100000
+      The touchscreen, as a button.
+  KEY_CPAD_RIGHT: int = 0x10000000
+      The Circle Pad pushed right.
+  KEY_CPAD_LEFT: int = 0x20000000
+      The Circle Pad pushed left.
+  KEY_CPAD_UP: int = 0x40000000
+      The Circle Pad pushed up.
+  KEY_CPAD_DOWN: int = 0x80000000
+      The Circle Pad pushed down.
+  KEY_DPAD: int = 0xF0
+      Any of the +Control Pad's directions.
+  pressed(keys: int) -> bool
+      Whether any of keys went down this frame: if pressed(KEY_A):
+  held(keys: int) -> bool
+      Whether any of keys is down now.
+  released(keys: int) -> bool
+      Whether any of keys came up this frame.
+  keys_down() -> int
+      The buttons that went down this frame, as KEY_ bits.
+  keys_held() -> int
+      The buttons down now, as KEY_ bits.
+  keys_up() -> int
+      The buttons that came up this frame, as KEY_ bits.
+  wait_key(keys: int = 0xFFF) -> int
+      Waits until one of keys is pressed and returns which (for menus and pauses, outside the main loop).
+  touching() -> bool
+      Whether the touchscreen is being touched.
+  touch_down() -> bool
+      Whether a touch started this frame.
+  touch_up() -> bool
+      Whether a touch ended this frame.
+  touch_x() -> int
+      Where the touch is across, 0 to 319.
+  touch_y() -> int
+      Where the touch is down, 0 to 239.
+  touch() -> tuple[int, int]
+      The touch's (x, y).
+  touch_in(x: int, y: int, w: int, h: int) -> bool
+      Whether a touch started this frame inside the rectangle: a tapped button.
+  cpad() -> tuple[int, int]
+      The Circle Pad's (x, y), each about -156 to 156; up is positive y.
+
+== Sound ==
+Sound effects and music from WAV files (snd_ in the C SDK).
+
+  load_sound(path: str) -> int
+      Loads a WAV file from embedded data or SD and returns its number, or -1.
+  play(sound: int, volume: int = 100) -> None
+      Plays a sound once, at volume 0 to 100.
+  music(sound: int, volume: int = 100) -> None
+      Plays a sound over and over, as music.
+  stop_music() -> None
+      Stops the music.
+  stop_sounds() -> None
+      Stops every sound effect.
+  unload_sounds() -> None
+      Frees every loaded sound.
+  sound_available() -> bool
+      Whether the sound hardware is there to play to.
+
+== Camera ==
+Uses the AuroraOS camera APIs and the user's existing camera setting.
+
+  CAMERA_FRONT: int = 0
+      Inner camera.
+  CAMERA_BACK: int = 1
+      Outer camera.
+  CAMERA_WIDTH: int = 320
+      Camera width in pixels.
+  CAMERA_HEIGHT: int = 240
+      Camera height in pixels.
+  cam_allowed() -> bool
+      Whether the console camera setting is enabled.
+  cam_start(which: int = CAMERA_BACK) -> bool
+      Starts the selected camera.
+  cam_stop() -> None
+      Stops the camera.
+  cam_ready() -> bool
+      Whether a frame is ready.
+  cam_frame_seq() -> int
+      Camera frame counter.
+  cam_draw(screen: int = BOTTOM, x_off: int = 0) -> bool
+      Draws the latest camera frame.
+  cam_save_bmp(path: str) -> bool
+      Saves a camera frame to a writable SD path.
+  cam_set_led(on: bool) -> None
+      Requests the camera light state.
+
+== Files ==
+Embedded data/ assets are read-only. Use SD paths like "/Aurora/Apps/C/MyGame/save.txt" for saves.
+
+  read_file(path: str) -> str?
+      A whole file as a str, or None if it could not be read.
+  write_file(path: str, data: str) -> bool
+      Writes a whole file, replacing it; whether it worked.
+  append_file(path: str, data: str) -> bool
+      Adds data to the end of a file, making it if needed.
+  exists(path: str) -> bool
+      Whether a file or folder is there.
+  is_dir(path: str) -> bool
+      Whether it is a folder.
+  mkdir(path: str) -> bool
+      Makes a folder (true if it is there afterwards).
+  list_dir(path: str) -> list[str]
+      The names in a folder; folders' names end in "/".
+  file_size(path: str) -> int
+      A file's size in bytes, or -1.
+  remove_file(path: str) -> bool
+      Deletes a file.
+  sd_available() -> bool
+      Whether the SD card can be read.
+
+== OS ==
+FAT filesystem operations. Failed writes return False.
+
+  _os_listdir(path: str = ".") -> list[str]
+      Directory names without trailing slashes.
+  _os_remove(path: str) -> bool
+      Removes a regular SD file.
+  _os_isfile(path: str) -> bool
+      Whether a regular file exists.
+  getcwd() -> str
+      Current SD working directory.
+  chdir(path: str) -> bool
+      Changes the SD working directory.
+  rename(src: str, dst: str) -> bool
+      Renames an SD entry to a new path.
+  rmdir(path: str) -> bool
+      Removes an empty SD directory.
+
+== Paths ==
+Slash-delimited paths.
+
+  join(a: str, *paths: str) -> str
+      Joins paths, resetting on an absolute component.
+  _path_join_list(paths: list[str]) -> str
+      Internal path joining.
+  basename(path: str) -> str
+      Final component of a path.
+  dirname(path: str) -> str
+      Directory component of a path.
+  split(path: str) -> tuple[str, str]
+      Directory and final component.
+  splitext(path: str) -> tuple[str, str]
+      Path without the final extension, and the extension.
+  isabs(path: str) -> bool
+      Whether a path starts with a slash.
+
+== File utilities ==
+SD file and directory utilities.
+
+  copyfile(src: str, dst: str) -> str?
+      Copies a file to a new path. Returns dst or None on failure.
+  copy(src: str, dst: str) -> str?
+      Copies a file, accepting a destination directory. Returns the new path or None.
+  move(src: str, dst: str) -> str?
+      Moves an SD entry to a new path. Returns the new path or None.
+  rmtree(path: str) -> bool
+      Removes the contents of an SD directory, then the directory itself.
+
+== Python time ==
+Clock values in seconds with float32 precision.
+
+  _time_sleep(seconds: float) -> None
+      Sleeps for seconds.
+  _time_monotonic() -> float
+      Monotonic time in seconds from the console timer.
+  _time_time() -> float
+      Unix time in seconds, rounded to float32.
+
+== Time and the system ==
+Clocks, the battery and the console.
+
+  DateTime
+      The date and time on the console's clock.
+  DateTime.year: int
+      The year, e.g. 2026.
+  DateTime.month: int
+      1 to 12.
+  DateTime.day: int
+      1 to 31.
+  DateTime.hour: int
+      0 to 23.
+  DateTime.minute: int
+      0 to 59.
+  DateTime.second: int
+      0 to 59.
+  DateTime.weekday: int
+      0 Sunday to 6 Saturday.
+  now() -> DateTime?
+      The date and time now; None if the clock could not be read.
+  millis() -> int
+      Milliseconds since the console started.
+  micros() -> int
+      Microseconds since the console started (it wraps after about 71 minutes).
+  sleep(ms: int) -> None
+      Waits that many milliseconds.
+  battery() -> int
+      The battery's charge, 0 to 100, or -1.
+  battery_tenths() -> int
+      The battery's charge in tenths of a percent.
+  charging() -> bool
+      Whether it is charging.
+  battery_temperature() -> int
+      The battery's temperature in degrees C (-1000 if unknown).
+  battery_millivolts() -> int
+      The battery's voltage.
+  is_new3ds() -> bool
+      Whether it is a New 3DS or New 2DS XL.
+  user_name() -> str
+      The name set in AuroraOS ("" if none).
+  language() -> int
+      The OS's language: 0 English, 1 Spanish, 2 French, 3 Portuguese.
+  accent() -> int
+      The accent colour chosen in AuroraOS, 0xRRGGBB.
+  power_off() -> None
+      Turns the console off.
+  reboot() -> None
+      Restarts the console.
+
+== Calendar ==
+Naive calendar values using the AuroraOS clock.
+
+  _datetime_new(year: int, month: int, day: int, hour: int = 0, minute: int = 0, second: int = 0) -> DateTime
+      Creates a naive calendar date and time.
+  DateTime.isoformat(sep: str = "T") -> str
+      Formats a date and time up to seconds.
+  DateTime.isoweekday() -> int
+      Monday is 1 and Sunday is 7.
+
+== Network ==
+Wi-Fi, web requests and sockets. net_connect() first.
+
+  Response
+      A web server's answer.
+  Response.status: int
+      200, 404...: what the server answered.
+  Response.body: str
+      The body.
+  Response.headers: str
+      The status line and the headers, "\r\n" between lines.
+  Response.header(name: str) -> str?
+      A header's value by name (any case), or None.
+  net_available() -> bool
+      Whether there is Wi-Fi hardware and a saved network.
+  net_connect() -> bool
+      Joins the saved network (waits for it); whether it worked.
+  net_connected() -> bool
+      Whether it is joined.
+  net_error() -> str
+      Why the last network call failed.
+  net_address() -> str
+      The console's IP address.
+  resolve(host: str) -> str?
+      A name's IP address, or None.
+  ping(host: str) -> int
+      The round trip to a host in milliseconds, or -1.
+  tcp_exchange(host: str, port: int, data: str, max: int = 4096) -> str?
+      Connects, sends data, and returns what comes back (up to max bytes) once the other end closes; None on a failure.
+  http_get(url: str) -> Response?
+      A GET request (http:// or https://); None if it failed (net_error() says why).
+  http_post(url: str, data: str, content_type: str = "application/x-www-form-urlencoded") -> Response?
+      A POST request with data as the body.
+  http_request(method: str, url: str, headers: str? = None, data: str? = None) -> Response?
+      Any request: method "PUT", "DELETE"...; headers as "Name: value\r\n" lines.
+  http_download(url: str, path: str) -> bool
+      Saves what is at url to a file.
+  url_encode(text: str) -> str
+      text made safe for a URL's query.
+  STREAM_FAILED: int = -1
+      stream_poll(): it failed.
+  STREAM_IDLE: int = 0
+      stream_poll(): nothing open.
+  STREAM_WAITING: int = 1
+      stream_poll(): waiting for the answer.
+  STREAM_BODY: int = 2
+      stream_poll(): the body is coming.
+  STREAM_DONE: int = 3
+      stream_poll(): all of it has come.
+  stream_get(url: str, headers: str? = None) -> bool
+      Starts a GET whose body is read piece by piece, without waiting.
+  stream_poll() -> int
+      Moves the stream along; one of STREAM_.
+  stream_read(max: int = 4096) -> str
+      The body that has come so far, up to max bytes.
+  stream_status() -> int
+      The stream's HTTP status.
+  stream_length() -> int
+      The body's length if the server said, else 0.
+  stream_close() -> None
+      Ends the stream.
+  tcp_connect(host: str, port: int) -> int
+      Opens a TCP connection; its socket number, or -1.
+  tcp_listen(port: int) -> int
+      Listens for TCP connections on a port; the socket, or -1.
+  sock_accept(sock: int) -> int
+      Waits for a connection to a listening socket; the new socket, or -1.
+  sock_ready(sock: int, timeout_ms: int = 0) -> bool
+      Whether there is something to read (or a connection to accept), waiting up to timeout_ms.
+  sock_send(sock: int, data: str) -> int
+      Sends data; the bytes sent, or -1.
+  sock_recv(sock: int, max: int = 4096) -> str?
+      Up to max bytes received; None once the other end has closed.
+  sock_close(sock: int) -> None
+      Closes a socket.
+  udp_open(port: int = 0) -> int
+      A UDP socket, receiving on port (0: any).
+  udp_send(sock: int, host: str, port: int, data: str) -> int
+      Sends a datagram.
+  udp_recv(sock: int, max: int = 2048) -> str?
+      A datagram received, or None.
+
+== JSON ==
+Reading JSON text, such as a web API's answer.
+
+  JsonValue
+      A value in a parsed JSON document.
+  JSON_OBJECT: int = 1
+      JsonValue.type(): an object.
+  JSON_ARRAY: int = 2
+      An array.
+  JSON_STRING: int = 3
+      A string.
+  JSON_NUMBER: int = 4
+      A number.
+  JSON_TRUE: int = 5
+      true.
+  JSON_FALSE: int = 6
+      false.
+  JSON_NULL: int = 7
+      null.
+  parse_json(text: str) -> JsonValue?
+      The document's top value, or None if the text is not JSON.
+  dumps(value: any) -> str
+      Serializes native scalar and container values.
+  _json_load_file(path: str) -> JsonValue?
+      Parses JSON from a file path.
+  JsonValue.get(key: str) -> JsonValue?
+      An object's member by name, or None.
+  JsonValue.at(index: int) -> JsonValue?
+      An array's item, or None.
+  JsonValue.count() -> int
+      How many members or items it has.
+  JsonValue.type() -> int
+      Which kind of value it is: one of JSON_.
+  JsonValue.int(default: int = 0) -> int
+      Its number as an int, or default.
+  JsonValue.float(default: float = 0.0) -> float
+      Its number as a float, or default.
+  JsonValue.bool(default: bool = False) -> bool
+      true or false, or default.
+  JsonValue.str() -> str
+      A string's text, escapes undone.
+  JsonValue.text() -> str
+      The value's JSON text as it is.
+  JsonValue.keys() -> list[str]
+      An object's member names, in order.
+
+== 3D (PICA200) ==
+Hardware 3D on the top screen, drawn by the GPU. It only works when the app is started from the Home Menu (gpu3d() tells you). The top screen is the GPU's alone while you draw 3D - put your 2D (text, HUD) on the BOTTOM screen. running() shows both.
+
+  gpu3d() -> bool
+      Whether the GPU is available for 3D. True only when the app was started from the Home Menu.
+  scene3d(fov: float = 60.0, near: float = 0.1, far: float = 100.0, bg: int = BLACK) -> None
+      Begins a 3D frame: the vertical field of view in degrees, the near and far clipping distances, and the background colour.
+  camera3d(ex: float, ey: float, ez: float, tx: float, ty: float, tz: float, ux: float = 0.0, uy: float = 1.0, uz: float = 0.0) -> None
+      Looks from (ex, ey, ez) towards (tx, ty, tz), with (ux, uy, uz) pointing up. Call it once, before any vertices.
+  vertex3d(x: float, y: float, z: float, color: int) -> None
+      Adds one corner in world space with a colour; every three corners make a triangle. The GPU sorts them by depth for you. The colour may be rgba(r, g, b, a) to blend; draw see-through shapes last, after the solid ones.
+  billboard3d(x: float, y: float, z: float, x0: float, y0: float, x1: float, y1: float, color: int, color_top: int = -1) -> None
+      A quad that always faces the camera, in one call. (x, y, z) is where it stands; x0 to x1 is its width along the camera's right and y0 to y1 its height up from y. color is the bottom edge and color_top the top (-1: the same colour), so a shaded sprite part is one call. Colours may carry alpha: rgba(r, g, b, a) blends with what is behind, rgb() is solid.
+  billtri3d(x: float, y: float, z: float, x0: float, y0: float, x1: float, y1: float, x2: float, y2: float, color: int) -> None
+      A triangle that always faces the camera, placed like billboard3d(): each corner is a distance along the camera's right and a height above y.
+  model3d() -> None
+      Starts building a static model: geometry that never changes, built once and kept on the GPU. Add corners with model_vertex(), then model_end(). Building again replaces it (for a maze that regenerates).
+  model_vertex(x: float, y: float, z: float, color: int) -> None
+      A corner of the static model; every three make a triangle.
+  model_end() -> None
+      Finishes the static model.
+  draw_model() -> None
+      Draws the static model with the current camera, between scene3d() and draw3d(). Cheap - no per-frame geometry work, so a big level stays smooth.
+  draw3d() -> None
+      Draws the frame with the GPU into the top screen. Keep your 2D on the bottom screen (2D on the top would overwrite the 3D); running() then shows both.
+
+== Helper cores (ARM11) ==
+The other ARM11 cores, started with cores_start(), take over the heavy array maths of import numpy: arithmetic on whole arrays, sqrt, sin, cos, exp, abs and dot() run on them. The _async methods return an array_job and let the ARM9 keep working while the helpers run. Nothing else in Pyxis runs there: your own loops and functions always run on the main CPU. Needs AuroraOS Beta 8 or newer on a real console; elsewhere cores_start() returns 0 and everything runs as before.
+
+  cores_start() -> int
+      Starts the helper cores. Returns how many are working (1 on an Old 3DS, up to 3 on a New 3DS), or 0 if they are not available - cores_error() says why. Call it once, early; the program stops them itself when it ends.
+  cores_stop() -> None
+      Collects any outstanding array job, then stops the helper cores. Array maths goes back to the main CPU.
+  cores_count() -> int
+      How many helper cores are working now (0 if none).
+  cores_jobs() -> int
+      How many array operations the helper cores have done since they started.
+  cores_error() -> str
+      Why the last cores_start() found no helper cores, or "" if nothing is wrong. Also set if a core stopped answering and the work went back to the main CPU.
+  cores_threshold(n: int = -1) -> int
+      The smallest array, in elements, worth sending to the helper cores (smaller ones are faster done here). Starts at 2048; sin, cos, exp and sqrt use a sixteenth of it, dot() two times as many multiplications. Pass a number to change it; returns the value now.
+
+== Arrays (numpy) ==
+import numpy (as np) for arrays of 32-bit floats, 1-D or 2-D. array() and matrix() build them from lists; zeros(), ones(), arange(), linspace() and eye() make them directly. The maths is done in the runtime, not element by element in Pyxis.
+
+  ndarray
+      An array of 32-bit floats, 1-D or 2-D. Printing it shows array([...]).
+  array_job
+      A result from an ndarray _async method. Keep this handle until the result is needed.
+  array_job.ready() -> bool
+      Checks an array job without waiting. True means result() can collect it. If a worker timed out, result() computes the fallback on the ARM9.
+  array_job.result() -> ndarray
+      Collects the result, waiting if needed. Repeated calls return the same array.
+  array(data: list[float]) -> ndarray
+      A 1-D array from a list of numbers: array([1.0, 2.0, 3.0]).
+  matrix(data: list[list[float]]) -> ndarray
+      A 2-D array from a list of rows: matrix([[1.0, 2.0], [3.0, 4.0]]).
+  zeros(rows: int, cols: int = 1) -> ndarray
+      An array of zeros. One argument makes a 1-D array; two make a 2-D one.
+  ones(rows: int, cols: int = 1) -> ndarray
+      An array of ones, shaped like zeros().
+  full(rows: int, cols: int, value: float) -> ndarray
+      A rows x cols array filled with value.
+  arange(start: float, stop: float, step: float = 1.0) -> ndarray
+      A 1-D array from start up to (not including) stop, stepping by step.
+  linspace(start: float, stop: float, count: int) -> ndarray
+      A 1-D array of count numbers evenly spaced from start to stop, both included.
+  eye(n: int) -> ndarray
+      The n x n identity matrix: ones down the diagonal, zeros elsewhere.
+  ndarray.rows() -> int
+      How many rows (the length, for a 1-D array).
+  ndarray.cols() -> int
+      How many columns (1 for a 1-D array).
+  ndarray.size() -> int
+      The total number of elements.
+  ndarray.ndim() -> int
+      1 for a vector, 2 for a matrix.
+  ndarray.shape() -> tuple[int, int]
+      (rows, cols).
+  ndarray.get(i: int) -> float
+      The element at flat index i (negative counts from the end).
+  ndarray.at(row: int, col: int) -> float
+      The element at (row, col).
+  ndarray.set(i: int, value: float) -> None
+      Sets the element at flat index i.
+  ndarray.put(row: int, col: int, value: float) -> None
+      Sets the element at (row, col).
+  ndarray.reshape(rows: int, cols: int) -> ndarray
+      The same numbers in a new shape (rows x cols must match the size).
+  ndarray.copy() -> ndarray
+      A separate copy.
+  ndarray.add(other: ndarray) -> ndarray
+      Element-by-element sum; both must be the same shape.
+  ndarray.add_async(other: ndarray) -> array_job
+      Submits add and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.sub(other: ndarray) -> ndarray
+      Element-by-element difference.
+  ndarray.sub_async(other: ndarray) -> array_job
+      Submits sub and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.mul(other: ndarray) -> ndarray
+      Element-by-element product (not matrix multiply; use dot for that).
+  ndarray.mul_async(other: ndarray) -> array_job
+      Submits mul and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.divide(other: ndarray) -> ndarray
+      Element-by-element division.
+  ndarray.divide_async(other: ndarray) -> array_job
+      Submits divide and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.scale(k: float) -> ndarray
+      Every element times k.
+  ndarray.scale_async(k: float) -> array_job
+      Submits scale and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.shift(k: float) -> ndarray
+      k added to every element.
+  ndarray.shift_async(k: float) -> array_job
+      Submits shift and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.dot(other: ndarray) -> ndarray
+      Matrix product: self.cols must equal other.rows.
+  ndarray.dot_async(other: ndarray) -> array_job
+      Submits dot and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.vdot(other: ndarray) -> float
+      The dot product of two equal-size arrays, as one number.
+  ndarray.transpose() -> ndarray
+      Rows and columns swapped.
+  ndarray.sum() -> float
+      The total of every element.
+  ndarray.mean() -> float
+      The average of every element.
+  ndarray.min() -> float
+      The smallest element.
+  ndarray.max() -> float
+      The largest element.
+  ndarray.prod() -> float
+      Every element multiplied together.
+  ndarray.sqrt() -> ndarray
+      The square root of each element.
+  ndarray.sqrt_async() -> array_job
+      Submits sqrt and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.sin() -> ndarray
+      The sine of each element.
+  ndarray.sin_async() -> array_job
+      Submits sin and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.cos() -> ndarray
+      The cosine of each element.
+  ndarray.cos_async() -> array_job
+      Submits cos and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.exp() -> ndarray
+      e to the power of each element.
+  ndarray.exp_async() -> array_job
+      Submits exp and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.abs() -> ndarray
+      The absolute value of each element.
+  ndarray.abs_async() -> array_job
+      Submits abs and returns an array job. When no worker slot is available, the ARM9 computes the result during this call.
+  ndarray.flat() -> list[float]
+      Every element as a flat list, row by row.
+  ndarray.row(r: int) -> list[float]
+      Row r as a list of floats.
+
+== Binary sequences ==
+Raw bytes with optional mutable storage.
+
+  bytes
+      Immutable byte sequence.
+  bytearray
+      Mutable byte sequence.
+  bytes(source: any = 0, encoding: str = "utf-8") -> bytes
+      Construct from a length, list of bytes, or encoded text.
+  bytearray(source: any = 0, encoding: str = "utf-8") -> bytearray
+      Construct a mutable binary sequence.
+  _bytes_size(source: int) -> bytes
+      
+  _bytes_list(source: list[int]) -> bytes
+      
+  _bytes_bytes(source: bytes) -> bytes
+      
+  _bytes_array(source: bytearray) -> bytes
+      
+  _bytes_utf8(source: str, encoding: str = "utf-8") -> bytes
+      
+  _bytes_text(source: str, encoding: str) -> bytes
+      
+  _bytearray_size(source: int) -> bytearray
+      
+  _bytearray_list(source: list[int]) -> bytearray
+      
+  _bytearray_bytes(source: bytes) -> bytearray
+      
+  _bytearray_array(source: bytearray) -> bytearray
+      
+  _bytearray_text(source: str, encoding: str) -> bytearray
+      
+  _bytes_fromhex(string: str) -> bytes
+      
+  _bytearray_fromhex(string: str) -> bytearray
+      
+  _int_from_bytes(data: bytes, byteorder: str = "big", signed: bool = False) -> int
+      
+  int.to_bytes(length: int = 1, byteorder: str = "big", signed: bool = False) -> bytes
+      Pack an int.
+  str.encode(encoding: str = "utf-8") -> bytes
+      Encode text using UTF-8, ASCII, or Latin-1.
+  bytes.decode(encoding: str = "utf-8") -> str
+      
+  bytes.hex() -> str
+      
+  bytes.find(sub: bytes) -> int
+      
+  bytes.count(sub: bytes) -> int
+      
+  bytes.startswith(prefix: bytes) -> bool
+      
+  bytes.endswith(suffix: bytes) -> bool
+      
+  bytes.replace(old: bytes, new: bytes) -> bytes
+      
+  bytes.split(sep: bytes, maxsplit: int = -1) -> list[bytes]
+      
+  bytes.join(items: list[bytes]) -> bytes
+      
+  bytearray.decode(encoding: str = "utf-8") -> str
+      
+  bytearray.hex() -> str
+      
+  bytearray.append(item: int) -> None
+      
+  bytearray.extend(items: bytes) -> None
+      
+  bytearray.insert(index: int, item: int) -> None
+      
+  bytearray.remove(item: int) -> None
+      
+  bytearray.find(sub: bytes) -> int
+      
+  bytearray.count(sub: bytes) -> int
+      
+  bytearray.pop(index: int = -1) -> int
+      
+  bytearray.clear() -> None
+      
+  bytearray.copy() -> bytearray
+      
+  bytearray.reverse() -> None
+      
+  read_bytes(path: str) -> bytes?
+      Read an SD or bundled file without decoding it.
+  write_bytes(path: str, data: bytes) -> bool
+      Write an SD file without encoding it.
+  append_bytes(path: str, data: bytes) -> bool
+      Append raw bytes to an SD file.
+
+== Regular expressions ==
+Compiled PCRE2 patterns over UTF-8 text.
+
+  Pattern
+      
+  Match
+      
+  IGNORECASE: int = 2
+      
+  I: int = 2
+      
+  MULTILINE: int = 8
+      
+  M: int = 8
+      
+  DOTALL: int = 16
+      
+  S: int = 16
+      
+  VERBOSE: int = 64
+      
+  X: int = 64
+      
+  ASCII: int = 256
+      
+  A: int = 256
+      
+  NOFLAG: int = 0
+      
+  compile(pattern: str, flags: int = 0) -> Pattern
+      
+  search(pattern: str, string: str, flags: int = 0) -> Match?
+      
+  match(pattern: str, string: str, flags: int = 0) -> Match?
+      
+  fullmatch(pattern: str, string: str, flags: int = 0) -> Match?
+      
+  findall(pattern: str, string: str, flags: int = 0) -> list[str]
+      
+  finditer(pattern: str, string: str, flags: int = 0) -> list[Match]
+      
+  _re_split(pattern: str, string: str, maxsplit: int = 0, flags: int = 0) -> list[str]
+      
+  sub(pattern: str, repl: str, string: str, count: int = 0, flags: int = 0) -> str
+      
+  subn(pattern: str, repl: str, string: str, count: int = 0, flags: int = 0) -> tuple[str, int]
+      
+  escape(pattern: str) -> str
+      
+  Pattern.search(string: str) -> Match?
+      
+  Pattern.match(string: str) -> Match?
+      
+  Pattern.fullmatch(string: str) -> Match?
+      
+  Pattern.findall(string: str) -> list[str]
+      
+  Pattern.finditer(string: str) -> list[Match]
+      
+  Pattern.split(string: str, maxsplit: int = 0) -> list[str]
+      
+  Pattern.sub(repl: str, string: str, count: int = 0) -> str
+      
+  Pattern.subn(repl: str, string: str, count: int = 0) -> tuple[str, int]
+      
+  Match.group(index: int = 0) -> str?
+      
+  Match.group_name(name: str) -> str?
+      
+  Match.groups() -> list[str]
+      
+  Match.start(index: int = 0) -> int
+      
+  Match.end(index: int = 0) -> int
+      
+  Match.span(index: int = 0) -> tuple[int, int]
+      
+
+== ZIP archives ==
+Classic ZIP with stored and Deflate entries, working with bytes.
+
+  ZIP_STORED: int = 0
+      
+  ZIP_DEFLATED: int = 8
+      
+  ZipFile
+      
+  ZipInfo
+      
+  ZipInfo.filename: str
+      
+  ZipInfo.file_size: int
+      
+  ZipInfo.compress_size: int
+      
+  ZipInfo.CRC: int
+      
+  ZipInfo.compress_type: int
+      
+  ZipFile(file: str, mode: str = "r", compression: int = 0, compresslevel: int = -1) -> ZipFile?
+      
+  is_zipfile(filename: str) -> bool
+      
+  ZipInfo.is_dir() -> bool
+      
+  ZipFile.namelist() -> list[str]
+      
+  ZipFile.infolist() -> list[ZipInfo]
+      
+  ZipFile.getinfo(name: str) -> ZipInfo?
+      
+  ZipFile.read(name: str) -> bytes?
+      
+  ZipFile.writestr(zinfo_or_arcname: str, data: bytes, compress_type: int = -1, compresslevel: int = -1) -> bool
+      
+  ZipFile.write(filename: str, arcname: str? = None) -> bool
+      
+  ZipFile.testzip() -> str?
+      
+  ZipFile.extract(member: str, path: str = ".") -> str?
+      
+  ZipFile.extractall(path: str = ".") -> bool
+      
+  ZipFile.close() -> bool
+      
+
+== Path objects ==
+Value objects for AuroraOS SD paths.
+
+  Path
+      
+  Path.name: str
+      
+  Path.suffix: str
+      
+  Path.stem: str
+      
+  Path(*parts: str) -> Path
+      
+  _pathlib_make_list(parts: list[str]) -> Path
+      
+  _pathlib_cwd() -> Path?
+      
+  Path._parent() -> Path
+      
+  Path.as_posix() -> str
+      
+  Path.joinpath(*parts: str) -> Path
+      
+  Path._join_items(parts: list[str]) -> Path
+      
+  Path.absolute() -> Path
+      
+  Path.exists() -> bool
+      
+  Path.is_file() -> bool
+      
+  Path.is_dir() -> bool
+      
+  Path.is_absolute() -> bool
+      
+  Path.read_bytes() -> bytes?
+      
+  Path.read_text(encoding: str = "utf-8") -> str?
+      
+  Path.write_bytes(data: bytes) -> int
+      
+  Path.write_text(data: str, encoding: str = "utf-8") -> int
+      
+  Path.iterdir() -> list[Path]
+      
+  Path.mkdir(mode: int = 511, parents: bool = False, exist_ok: bool = False) -> bool
+      
+  Path.unlink(missing_ok: bool = False) -> bool
+      
+  Path.rmdir() -> bool
+      
+  Path.rename(target: str) -> Path?
+      
+  Path.with_name(name: str) -> Path
+      
+  Path.with_suffix(suffix: str) -> Path
+      
+
+== Iterator tools ==
+Lazy iterators consumable with for, next, or list.
+
+  iter(source: any) -> any
+      
+  next(iterator: iterator[T]) -> T
+      
+  _next_default(iterator: iterator[T], default: T) -> T
+      
+  _iter_list(source: list[T]) -> iterator[T]
+      
+  _iter_str(source: str) -> iterator[str]
+      
+  _iter_bytes(source: bytes) -> iterator[int]
+      
+  _iter_bytearray(source: bytearray) -> iterator[int]
+      
+  _it_count(start: int = 0, step: int = 1) -> iterator[int]
+      
+  repeat(object: T, times: int = -2147483648) -> iterator[T]
+      
+  cycle(iterable: iterator[T]) -> iterator[T]
+      
+  chain(*iterables: any) -> any
+      
+  _iter_chain(sources: list[iterator[T]]) -> iterator[T]
+      
+  islice(iterable: any, start: int, stop: int = 0, step: int = 1) -> any
+      
+  _iter_islice(iterable: iterator[T], start: int, stop: int, step: int = 1) -> iterator[T]
+      
+  pairwise(iterable: iterator[T]) -> iterator[tuple[T, T]]
+      
+  compress(data: iterator[T], selectors: any) -> iterator[T]
+      
+  _iter_compress_bool(data: iterator[T], selectors: iterator[bool]) -> iterator[T]
+      
+  _iter_compress_int(data: iterator[T], selectors: iterator[int]) -> iterator[T]
+      
+  batched(iterable: iterator[T], n: int, strict: bool = False) -> iterator[list[T]]
+      
+  accumulate(iterable: iterator[T]) -> iterator[T]
+      
+  _iter_accumulate_i(iterable: iterator[int]) -> iterator[int]
+      
+  _iter_accumulate_f(iterable: iterator[float]) -> iterator[float]
+      
+
+== Collections ==
+Specialized typed containers.
+
+  deque
+      
+  Counter
+      
+  deque(iterable: any = None, maxlen: int? = None) -> any
+      
+  _deque_list(iterable: list[T], maxlen: int = -1) -> deque[T]
+      
+  Counter(iterable: any = None) -> any
+      
+  _counter_int(iterable: list[int]) -> counter[int]
+      
+  _counter_str(iterable: list[str]) -> counter[str]
+      
+  deque.append(x: T) -> None
+      
+  deque.appendleft(x: T) -> None
+      
+  deque.pop() -> T
+      
+  deque.popleft() -> T
+      
+  deque.extend(iterable: list[T]) -> None
+      
+  deque.extendleft(iterable: list[T]) -> None
+      
+  deque.rotate(n: int = 1) -> None
+      
+  deque.clear() -> None
+      
+  deque.reverse() -> None
+      
+  deque.copy() -> deque[T]
+      
+  deque.count(x: T) -> int
+      
+  Counter.total() -> int
+      
+  Counter.elements() -> list[K]
+      
+  Counter.most_common(n: int = -1) -> list[tuple[K, int]]
+      
+  Counter.update(iterable: list[K]) -> None
+      
+  defaultdict
+      
+  OrderedDict
+      
+  defaultdict(default_factory: any) -> any
+      
+  OrderedDict(mapping: any = None) -> any
+      
+  _ordered_dict(mapping: dict[K, V]) -> ordered[K, V]
+      
+  OrderedDict.move_to_end(key: K, last: bool = True) -> None
+      
+  OrderedDict.popitem(last: bool = True) -> tuple[K, V]
+      
+
+== Iterator selections ==
+Lazy selections from fixed typed pools.
+
+  combinations(iterable: list[T], r: int) -> any
+      
+  combinations_with_replacement(iterable: list[T], r: int) -> any
+      
+  permutations(iterable: list[T], r: int = -1) -> any
+      
+  _iter_choose(iterable: list[T], r: int, kind: int) -> iterator[any]
+      
+  product(left: list[T], right: list[U]) -> iterator[tuple[T, U]]
+      
+
+== Memory views ==
+Borrowed byte storage without copying the buffer.
+
+  memoryview
+      
+  memoryview.readonly: bool
+      
+  memoryview.nbytes: int
+      
+  memoryview(object: any) -> memoryview
+      
+  _view_bytes(object: bytes) -> memoryview
+      
+  _view_array(object: bytearray) -> memoryview
+      
+  _view_view(object: memoryview) -> memoryview
+      
+  _bytes_view(source: memoryview) -> bytes
+      
+  _bytearray_view(source: memoryview) -> bytearray
+      
+  memoryview.tobytes() -> bytes
+      
+  memoryview.tolist() -> list[int]
+      
+  memoryview.hex() -> str
+      
+  memoryview.release() -> None
+      
+
